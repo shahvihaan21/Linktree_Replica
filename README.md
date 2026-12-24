@@ -1,255 +1,109 @@
-# ✦ Vihaan Shah — Personal Web Hub
+<div align="center">
 
-<p align="center">
-  <strong>A minimal, dark, personal website built to be more than a Linktree.</strong>
-</p>
+# ✦ Vihaan Shah — Personal Portfolio & Web Hub
 
-<p align="center">
-  <a href="https://linktree-replica.shahvihaan39.workers.dev/">Live Website</a>
-  ·
-  <a href="https://linktree-replica.shahvihaan39.workers.dev/portfolio/">Portfolio</a>
-  ·
-  <a href="https://github.com/shahvihaan21/Linktree_Replica">Repository</a>
-</p>
+**A dark, neon-glass personal corner of the internet — built from scratch instead of renting a template.**
+
+[![Live Site](https://img.shields.io/badge/Live-vihaanlabs.workers.dev-35e8ce?style=for-the-badge&logo=cloudflare&logoColor=050b19)](https://linktree-replica.vihaanlabs.workers.dev/)
+[![Portfolio](https://img.shields.io/badge/Page-Portfolio-0e192f?style=for-the-badge&labelColor=050b19)](https://linktree-replica.vihaanlabs.workers.dev/portfolio/)
+[![GitHub](https://img.shields.io/badge/GitHub-shahvihaan21-181717?style=for-the-badge&logo=github)](https://github.com/shahvihaan21)
+
+</div>
 
 ---
 
-## 🖤 What is this?
+## 💡 The Idea
 
-This project started as a simple idea:
+Most people start with a generic link-in-bio page. This project started with a slightly more stubborn question:
 
-> **Why use a generic link-in-bio page when I can build my own?**
+> **Why borrow someone else's grid when you can design and ship your own?**
 
-Instead of simply recreating Linktree, this project turns that idea into a small personal web presence — a central place for my online identity, important links, and a dedicated portfolio.
-
-The website is intentionally **minimal, dark, responsive, and personal**. It is designed to stay simple while leaving room to evolve as I build more projects and develop my career.
+What began as a simple **Linktree Replica** evolved into a full dark-themed personal portfolio — zero frontend frameworks, zero third-party CDNs, self-hosted typography, and a bento-grid layout built to showcase what I'm learning and building across **Business, Technology, Analytics, and Investing**.
 
 ---
 
-## ✦ The Website
+## ✨ What's Inside
 
-### Home
+### 1. Portfolio Dashboard (`/`)
+- **Persistent Sidebar & Scroll-Spy** — Smooth section navigation (`Home`, `Projects`, `Skills`, `About`, `Links`, `Contact`) with live active-section tracking (`src/home.js`).
+- **Hero & At a Glance** — Blended portrait framing, quick-glance highlights (`Hands-on`, `BBA`, `Business-Tech`, `2027`).
+- **Projects Showcase** — Direct cards for:
+  - **[AirKeys](https://github.com/shahvihaan21/AirKeys)** — *Python • Windows* — Use your laptop keyboard wirelessly with compatible devices over BLE.
+  - **[Portfolio App](https://github.com/shahvihaan21/Portfolio-Android)** — *Android* — Mobile companion for projects and links.
+  - **[Linktree Replica](https://linktree-replica.vihaanlabs.workers.dev/)** — *Web* — This very hub.
+- **Skills Grid** — `Python`, `Pandas`, `Excel`, `GitHub`, `Web & App`, and `AI & LLMs`.
+- **Direct Links & Contact** — Quick access to GitHub, LinkedIn, Instagram, Resume (`Assets/resume.pdf`), and direct email.
 
-The homepage acts as a personal digital hub.
-
-It brings together:
-
-- 👤 Personal introduction
-- 🐙 GitHub
-- 💼 LinkedIn
-- 🌐 Portfolio
-- ✨ A clean, focused interface
-- 📱 One responsive layout that adapts to desktop and mobile browser sizes
-
-There is no separate mobile website or device-based redirect. The web hub uses the same page across screen sizes.
-
-### Portfolio
-
-The `/portfolio/` page goes a little deeper.
-
-It currently includes:
-
-- A short professional introduction
-- Academic background
-- Interests across **Business, Investing, Analytics, Technology, and Psychology**
-- Experiences involving international virtual exchange and student coordination
-- A local AI interface project using Ollama
-- A section prepared for future certifications
-- Direct GitHub and LinkedIn links
-
-The goal isn't to make this a traditional résumé.
-
-It is meant to answer a simpler question:
-
-> **Who is Vihaan, and what is he interested in building and learning?**
+### 2. Deep-Dive Portfolio (`/portfolio/`)
+- Story & background as a Second Year **BBA student at Parul University, Vadodara**.
+- Experience in international virtual exchange, student coordination, and local AI interfaces with Ollama.
+- Interactive **Certifications Grid + Accessible Lightbox** (`Esc` / click-outside / focus-trap support).
 
 ---
 
-## 🎨 Design Philosophy
+## 🛡️ Built Lean & Locked Down
 
-The visual direction is deliberately restrained.
+No React, no Tailwind, no npm runtime bloat — just clean HTML, CSS, and vanilla JS deployed on **Cloudflare Workers Static Assets**:
 
-### Dark by default
-
-A near-black interface creates a calm, focused environment without competing with the content.
-
-### Minimal > crowded
-
-There are no unnecessary dashboards, skill bars, giant statistics, or dozens of sections.
-
-### Personal > generic
-
-The website is built around my identity rather than trying to look like a template.
-
-### Responsive, not duplicated
-
-The same homepage adapts to different screen sizes. Maintaining a separate mobile implementation would duplicate content and behaviour without adding enough value.
+- **Zero External Runtime Requests:** Self-hosted `Inter` `.woff2` fonts and local SVG/PNG assets (`img-src 'self' data:`, `font-src 'self'`).
+- **Strict Security Headers (`_headers`):** Enforces `Content-Security-Policy` (`script-src 'self'`, `style-src 'self'`, `frame-ancestors 'none'`), `HSTS`, `COOP`, `CORP`, and `X-Content-Type-Options: nosniff`.
+- **Edge HTTPS Enforcement (`src/worker.js`):** Redirects plaintext `http://` traffic to `https://` (`301`) before serving static assets.
+- **Clean Packaging (`.assetsignore`):** Keeps `.git/`, `wrangler.jsonc`, `server.bat`, and repo docs out of public deployment.
 
 ---
 
-## 🛠️ Tech Stack
-
-This is a lightweight static website built with:
-
-| Technology | Purpose |
-|---|---|
-| **HTML5** | Page structure |
-| **CSS3** | Styling, layout & responsive design |
-| **JavaScript** | Interactions & dynamic behaviour |
-| **Cloudflare Workers** | Production deployment |
-| **GitHub** | Source control |
-
-No large frontend framework is required for the current version.
-
-The project keeps the frontend intentionally lightweight.
-
----
-
-## 📁 Project Structure
+## 🗂️ Repository Map
 
 ```text
 Linktree_Replica/
-│
 ├── Assets/
-│   ├── favicons/
-│   ├── fonts/
-│   ├── images/
-│   └── resume.pdf
-│
+│   ├── favicons/            # VS monogram favicons & app icons
+│   ├── fonts/               # Self-hosted Inter & Sora .woff2 fonts
+│   ├── images/              # Portrait, brand marks & certification images
+│   └── resume.pdf           # Printable resume
 ├── portfolio/
-│   ├── index.html
+│   ├── index.html           # Deep-dive bio & certifications page
 │   ├── portfolio.css
-│   └── portfolio.js
-│
+│   └── portfolio.js         # Accessible certification lightbox
 ├── src/
+│   ├── home.js              # Sidebar scroll-spy & active state
+│   ├── styles.css           # Dark neon-glass theme & responsive layout
+│   ├── worker.js            # Cloudflare Worker HTTP -> HTTPS redirect
 │   ├── script.js
-│   ├── site-data.js
-│   ├── styles.css
-│   └── worker.js
-│
-├── index.html
-├── _headers
-├── .assetsignore
-├── wrangler.jsonc
-└── README.md
+│   └── site-data.js
+├── index.html               # Main portfolio dashboard
+├── _headers                 # Cloudflare security headers (CSP, HSTS, CORP)
+├── .assetsignore            # Excludes dev/git files from live deploy
+├── wrangler.jsonc           # Cloudflare Workers Static Assets config
+└── server.bat               # Windows local HTTP helper
 ```
-
-The main hub and portfolio have separate page assets while sharing the same overall visual identity.
 
 ---
 
-## 🚀 Run Locally
-
-Clone the repository:
+## ⚡ Run Locally
 
 ```bash
 git clone https://github.com/shahvihaan21/Linktree_Replica.git
 cd Linktree_Replica
-```
-
-Because this is a static site, it can be served with any simple local HTTP server.
-
-### Python
-
-```bash
 python -m http.server 8000
 ```
 
-Then open:
-
-```text
-http://localhost:8000
-```
-
-### Windows
-
-The repository also contains a `server.bat` helper for local development.
+Open `http://localhost:8000` in your browser (or run `npx wrangler dev` to test Worker redirects and `_headers` locally).
 
 ---
 
-## ☁️ Deployment
+## 👤 About Vihaan
 
-The production website is deployed using **Cloudflare Workers** with Wrangler.
+Second-year **BBA student at Parul University, Vadodara**, exploring where **Business, Investing, Data Analytics, and Technology** intersect. Still early in the journey — building things, breaking things, and documenting the process along the way.
 
-Deployment command:
-
-```bash
-npx wrangler deploy
-```
-
-Live:
-
-**https://linktree-replica.shahvihaan39.workers.dev/**
-
-Portfolio:
-
-**https://linktree-replica.shahvihaan39.workers.dev/portfolio/**
-
----
-
-## 🧭 Roadmap
-
-This project is intentionally a work in progress.
-
-Possible future additions:
-
-- [ ] Project showcase
-- [ ] Certifications
-- [ ] Writing / blog section
-- [ ] Resume / CV
-- [ ] Better project case studies
-- [ ] Analytics and visitor insights
-- [ ] Custom domain
-- [ ] More interactive visual elements
-- [ ] Additional accessibility improvements
-
-The idea is to add features only when they add genuine value.
-
----
-
-## 🧠 About Me
-
-I'm **Vihaan Shah**, a BBA student at Parul University, Vadodara.
-
-I'm interested in:
-
-**Business · Investing · Analytics · Technology · Psychology**
-
-I enjoy going deeper into things that genuinely catch my attention, learning through experimentation, and building things along the way.
-
-I'm still early in the journey — which is exactly why this website exists.
-
-It is not meant to show that I've already figured everything out.
-
-It is meant to document what I'm learning, what I'm building, and where the journey goes next.
-
----
-
-## 🔗 Find Me
-
-- **Website:** https://linktree-replica.shahvihaan39.workers.dev/
-- **Portfolio:** https://linktree-replica.shahvihaan39.workers.dev/portfolio/
+- **Live:** https://linktree-replica.vihaanlabs.workers.dev/
+- **Portfolio:** https://linktree-replica.vihaanlabs.workers.dev/portfolio/
 - **GitHub:** https://github.com/shahvihaan21
-- **LinkedIn:** Connect through the website
+- **LinkedIn:** https://www.linkedin.com/in/vk-shah-6947863a5
+- **Email:** shahvihaan39@gmail.com
 
 ---
 
-## 📌 Why "Linktree Replica"?
-
-The name reflects where the project started, not where it ends.
-
-The original concept was to build a personal alternative to a link-in-bio service. The project has since become a custom personal web hub with its own visual identity and portfolio page.
-
-So while the repository is called **Linktree_Replica**, the goal is not to permanently imitate Linktree.
-
-> **Build your own corner of the internet.**
-
----
-
-<p align="center">
-  Built with curiosity, iteration, and a lot of late-night tweaking.
-</p>
-
-<p align="center">
-  <sub>© 2026 Vihaan Shah</sub>
-</p>
+<div align="center">
+  <sub>Built with curiosity, late-night iteration, and vanilla web fundamentals. © 2026 Vihaan Shah</sub>
+</div>
