@@ -9,7 +9,7 @@
   ·
   <a href="https://linktree-replica.shahvihaan39.workers.dev/portfolio/">Portfolio</a>
   ·
-  <a href="https://github.com/shahvihaan21/Linktree-Replica">Repository</a>
+  <a href="https://github.com/shahvihaan21/Linktree_Replica">Repository</a>
 </p>
 
 ---
@@ -22,7 +22,7 @@ This project started as a simple idea:
 
 Instead of simply recreating Linktree, this project turns that idea into a small personal web presence — a central place for my online identity, important links, and a dedicated portfolio.
 
-The website is intentionally **minimal, dark, responsive, and personal**. It is designed to stay simple now while leaving room to evolve as I build more projects, write more, and develop my career.
+The website is intentionally **minimal, dark, responsive, and personal**. It is designed to stay simple while leaving room to evolve as I build more projects and develop my career.
 
 ---
 
@@ -39,7 +39,9 @@ It brings together:
 - 💼 LinkedIn
 - 🌐 Portfolio
 - ✨ A clean, focused interface
-- 📱 Responsive layout for different screen sizes
+- 📱 One responsive layout that adapts to desktop and mobile browser sizes
+
+There is no separate mobile website or device-based redirect. The web hub uses the same page across screen sizes.
 
 ### Portfolio
 
@@ -79,9 +81,9 @@ There are no unnecessary dashboards, skill bars, giant statistics, or dozens of 
 
 The website is built around my identity rather than trying to look like a template.
 
-### Expandable
+### Responsive, not duplicated
 
-The current version is intentionally small. Future additions can include projects, writing, certifications, experiments, and other work without rebuilding the entire site.
+The same homepage adapts to different screen sizes. Maintaining a separate mobile implementation would duplicate content and behaviour without adding enough value.
 
 ---
 
@@ -106,13 +108,13 @@ The project keeps the frontend intentionally lightweight.
 ## 📁 Project Structure
 
 ```text
-Linktree-Replica/
+Linktree_Replica/
 │
 ├── Assets/
-│   ├── Vihaan.png
-│   ├── Github.jpg
-│   ├── linkedin.png
-│   └── ...
+│   ├── favicons/
+│   ├── fonts/
+│   ├── images/
+│   └── resume.pdf
 │
 ├── portfolio/
 │   ├── index.html
@@ -121,15 +123,18 @@ Linktree-Replica/
 │
 ├── src/
 │   ├── script.js
+│   ├── site-data.js
 │   ├── styles.css
-│   └── site-data.js
+│   └── worker.js
 │
 ├── index.html
-├── .gitignore
+├── _headers
+├── .assetsignore
+├── wrangler.jsonc
 └── README.md
 ```
 
-The site is structured so that the main page and portfolio can evolve independently while sharing the same overall visual identity.
+The main hub and portfolio have separate page assets while sharing the same overall visual identity.
 
 ---
 
@@ -138,8 +143,8 @@ The site is structured so that the main page and portfolio can evolve independen
 Clone the repository:
 
 ```bash
-git clone https://github.com/shahvihaan21/Linktree-Replica.git
-cd Linktree-Replica
+git clone https://github.com/shahvihaan21/Linktree_Replica.git
+cd Linktree_Replica
 ```
 
 Because this is a static site, it can be served with any simple local HTTP server.
@@ -235,7 +240,7 @@ The name reflects where the project started, not where it ends.
 
 The original concept was to build a personal alternative to a link-in-bio service. The project has since become a custom personal web hub with its own visual identity and portfolio page.
 
-So while the repository is called **Linktree-Replica**, the goal is not to permanently imitate Linktree.
+So while the repository is called **Linktree_Replica**, the goal is not to permanently imitate Linktree.
 
 > **Build your own corner of the internet.**
 
